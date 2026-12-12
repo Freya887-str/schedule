@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Scheule\\x64\\Debug\\Scheule.obj",
+            "outputs": [
+                "Scheule\\x64\\Debug\\Scheule.cpp.obj.dt.module.json",
+                "Scheule\\x64\\Debug\\Scheule.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
