@@ -1,5 +1,5 @@
-﻿// Scheule.cpp : 此文件包含 "main" 函数。程序执行将在此处开始并结束。
-//
+﻿// Schedule.cpp: 定义应用程序的入口点。
+
 
 #include <iostream>
 #include<string>
@@ -23,10 +23,10 @@ void menu()
 
 struct Schedule
 {
-	
-	std::string s_Title;      
-	std::string s_Date;       
-	std::string s_Time;               
+
+	std::string s_Title;
+	std::string s_Date;
+	std::string s_Time;
 	std::string s_Description; //描述
 
 };
@@ -40,7 +40,7 @@ struct ScheduleBooks
 };
 
 
-void addSchedule(ScheduleBooks*abs)
+void addSchedule(ScheduleBooks* abs)
 {
 	if (abs->m_Size == MAX)
 	{
@@ -64,7 +64,7 @@ void addSchedule(ScheduleBooks*abs)
 
 		std::cout << "请输入时间" << std::endl;
 		std::cin >> time;
-		abs->scheduleArray[abs->m_Size].s_Time=time;
+		abs->scheduleArray[abs->m_Size].s_Time = time;
 
 		std::cout << "请输入备注" << std::endl;
 		std::cin >> description;
@@ -75,7 +75,7 @@ void addSchedule(ScheduleBooks*abs)
 
 		system("pause");
 		system("cls");
-		
+
 	}
 }
 
@@ -92,8 +92,8 @@ void showSchedule(ScheduleBooks* abs)
 	{
 		for (int i = 0;i < abs->m_Size;i++)
 		{
-			std::cout << "日期： " << abs->scheduleArray[i].s_Date <<"         ";
-			std::cout << "日程名称：" << abs->scheduleArray[i].s_Title<<"         ";
+			std::cout << "日期： " << abs->scheduleArray[i].s_Date << "         ";
+			std::cout << "日程名称：" << abs->scheduleArray[i].s_Title << "         ";
 			std::cout << "时间： " << abs->scheduleArray[i].s_Time << "         ";
 			std::cout << "备注： " << abs->scheduleArray[i].s_Description << std::endl;
 		}
@@ -121,9 +121,9 @@ int isExist(ScheduleBooks* abs, std::string title)
 
 
 
-void deleteSchedule(ScheduleBooks*abs)
+void deleteSchedule(ScheduleBooks* abs)
 {
-	std::cout << "请输入您要删除的日程"<<std::endl;
+	std::cout << "请输入您要删除的日程" << std::endl;
 
 	std::string title;
 	std::cin >> title;
@@ -159,19 +159,19 @@ void findSchedule(ScheduleBooks* abs)
 
 	for (int i = 0;i < abs->m_Size;i++)
 	{
-		if (abs->scheduleArray[i].s_Date==date)
+		if (abs->scheduleArray[i].s_Date == date)
 		{
-			std::cout << std::left               
-				      //<<"日期：" << abs->scheduleArray[i].s_Date
-				      << std::setw(12) << "日程名称：" << std::setw(28) << abs->scheduleArray[i].s_Title
-				      << std::setw(10) << "时间：" << std::setw(20) << abs->scheduleArray[i].s_Time
-				      << std::setw(5)<< "备注：" << std::setw(30) << abs->scheduleArray[i].s_Description ;
+			std::cout << std::left
+				//<<"日期：" << abs->scheduleArray[i].s_Date
+				<< std::setw(12) << "日程名称：" << std::setw(28) << abs->scheduleArray[i].s_Title
+				<< std::setw(10) << "时间：" << std::setw(20) << abs->scheduleArray[i].s_Time
+				<< std::setw(5) << "备注：" << std::setw(30) << abs->scheduleArray[i].s_Description;
 			std::cout << std::endl;
 			found = true;
 		}
 	}
-	
-	if(!found)
+
+	if (!found)
 	{
 		std::cout << "今天无日程" << std::endl;
 
@@ -183,9 +183,9 @@ void findSchedule(ScheduleBooks* abs)
 
 
 
-void modifySchedule(ScheduleBooks*abs)
+void modifySchedule(ScheduleBooks* abs)
 {
-	
+
 
 	std::cout << "请输入您要修改的日程：" << std::endl;
 	std::string serchTitle;
@@ -208,7 +208,7 @@ void modifySchedule(ScheduleBooks*abs)
 		std::cout << "请输入时间：" << std::endl;
 		std::string time;
 		std::cin >> time;
-		abs->scheduleArray[ret].s_Time= time;
+		abs->scheduleArray[ret].s_Time = time;
 
 		std::cout << "请输入备注：" << std::endl;
 		std::string description;
@@ -222,7 +222,7 @@ void modifySchedule(ScheduleBooks*abs)
 	{
 		std::cout << "查无此日程！" << std::endl;
 	}
-		
+
 	system("pause");
 	system("cls");
 
@@ -230,7 +230,7 @@ void modifySchedule(ScheduleBooks*abs)
 
 
 
-void clearSchedule(ScheduleBooks*abs)
+void clearSchedule(ScheduleBooks* abs)
 {
 	abs->m_Size = 0;
 	std::cout << "日程表已清空！" << std::endl;
@@ -241,7 +241,7 @@ void clearSchedule(ScheduleBooks*abs)
 
 
 
-void saveSchedule(ScheduleBooks*abs)
+void saveSchedule(ScheduleBooks* abs)
 {
 	std::ofstream outFile;
 
@@ -254,8 +254,8 @@ void saveSchedule(ScheduleBooks*abs)
 	}
 	for (int i = 0;i < abs->m_Size;i++)
 	{
-		
-		outFile << abs->scheduleArray[i].s_Title<<"|";
+
+		outFile << abs->scheduleArray[i].s_Title << "|";
 		outFile << abs->scheduleArray[i].s_Date << "|";
 		outFile << abs->scheduleArray[i].s_Time << "|";
 		outFile << abs->scheduleArray[i].s_Description;
@@ -269,7 +269,7 @@ void saveSchedule(ScheduleBooks*abs)
 
 
 
-void readSchedule(ScheduleBooks*abs)
+void readSchedule(ScheduleBooks* abs)
 {
 	std::ifstream inFile;
 	inFile.open("schedule.txt", std::ios::in);
@@ -282,19 +282,19 @@ void readSchedule(ScheduleBooks*abs)
 	abs->m_Size = 0;
 	std::string line;
 
-	while(getline(inFile, line))
+	while (getline(inFile, line))
 	{
 		if (line == " ")
 			continue;
 		size_t post1 = line.find("|");
-		size_t post2 = line.find("|",post1+1);
-		size_t post3 = line.find("|",post2+1);
+		size_t post2 = line.find("|", post1 + 1);
+		size_t post3 = line.find("|", post2 + 1);
 
 		if (post1 == std::string::npos || post2 == std::string::npos || post3 == std::string::npos)
 			continue;
 		std::string title = line.substr(0, post1);
-		std::string date = line.substr(post1 + 1, post2-post1-1);
-		std::string time = line.substr(post2 + 1, post3-post2-1);
+		std::string date = line.substr(post1 + 1, post2 - post1 - 1);
+		std::string time = line.substr(post2 + 1, post3 - post2 - 1);
 		std::string description = line.substr(post3 + 1);
 
 		if (abs->m_Size < MAX)
@@ -325,13 +325,13 @@ int main()
 
 
 
-	
+
 	while (true)
 	{
 
 		menu();
 		std::cin >> select;
-		
+
 		switch (select)
 		{
 		case 1:
@@ -361,7 +361,7 @@ int main()
 		default:
 			break;
 		}
-		
+
 
 	}
 
